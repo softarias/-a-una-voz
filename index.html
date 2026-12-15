@@ -254,8 +254,6 @@
 
                 <!-- Pie del Chat -->
                 <div class="text-center py-2 px-4 text-[11px] text-slate-400 bg-navy-950 border-t border-slate-800/80">
-                    <i class="fas fa-music text-amber-400 mr-1"></i>
-                    Creado por <span class="text-amber-300 font-semibold">Jhon Dainer Arias</span> · Cel <a href="tel:573138094678" class="hover:text-amber-400 underline">313 809 4678</a>
                 </div>
             </div>
         </div>
@@ -265,15 +263,10 @@
     <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-center sm:text-left">
             <div>
-                <span class="text-sm font-bold text-white tracking-tight">IPUC <span class="text-amber-400">OCTAVA SEDE</span></span>
-                <p class="text-xs text-slate-500 mt-0.5">design - Jhon Dainer Arias · Aria$oftware © 2026.</p>
+                <span class="text-sm font-bold text-white tracking-tight"><span class="text-amber-400">Aria$oftware</span></span>
+                <p class="text-xs text-slate-500 mt-0.5">design - Jhon Dainer Arias© 2026.</p>
             </div>
             <div class="flex items-center gap-4 text-xs">
-                <a href="index.html" class="hover:text-amber-400 transition">Página Principal</a>
-                <a href="index.html#agenda" class="hover:text-amber-400 transition">Agenda Virtual</a>
-                <a href="https://www.facebook.com/IpucTriunfoIbague8" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-amber-400 transition flex items-center gap-1.5">
-                    <i class="fa-brands fa-facebook text-base"></i>
-                    <span>Facebook</span>
                 </a>
             </div>
         </div>
@@ -478,8 +471,7 @@
             const msg = `
                 ¡Excelente pregunta!
                 <br>
-                Fui creado por <strong class="text-amber-300">JHON DAINER ARIAS</strong>, apasionado por la tecnología y la música de adoración.
-                <br><br>
+                Fui creado por <strong class="text-amber-300">JHON DAINER ARIAS</strong>, 
                 Si tienes listados de canciones que quieras incluir en el repertorio:
                 <br>
                 📞 Contáctalo al: <strong class="text-amber-300">313 809 4678</strong>
@@ -494,12 +486,12 @@
         // ============================================
         function showWelcomeMessage() {
             const welcomeMsg = `
-                ¡Hola! Soy tu <strong class="text-amber-300">Asistente Musical</strong> <strong class="text-white">A UNA VOZ</strong>.
-                <br>
+                ¡Hola! Soy tu <strong class="text-amber-300">Asistente Musical</strong> <strong class="text-white"></strong>.
+                <br> <br> <br>
                 <span class="text-xs sm:text-sm text-slate-200 block mt-2 leading-relaxed">
-                    🗒️ Organicemos una lista de canciones, haz clic en un tono de la parte de abajo y aparece el listado de canciones por ese tono,
+                Organicemos una lista de canciones, haz clic en un tono de la parte de abajo y aparece el listado de canciones por ese tono,
                     <br>
-                    <strong>opción 2:</strong> <strong class="text-amber-300">escribe una canción</strong>, yo te digo el tono, <strong class="text-white">y te doy una lista con esa canción</strong>.
+                    <strong></strong>puedes tambien <strong class="text-amber-300">escribir una canción</strong>, yo te digo el tono, <strong class="text-red">y te doy una lista con esa canción</strong>.
                 </span>
             `;
             addMessage(welcomeMsg, false);
@@ -599,7 +591,7 @@
                 trimmed.toLowerCase().includes('nuevas listas')
             ) {
                 const msg = `
-                    👨‍💻 Fui creado por <strong class="text-amber-300">JHON DAINER ARIAS</strong>, apasionado por la tecnología y la música.
+                    👨‍💻 Fui creado por <strong class="text-amber-300">JHON DAINER ARIAS</strong>,
                     <br><br>
                     Si tienes listados de canciones que quieras incluir:
                     <br>
@@ -678,3 +670,4 @@
 
 </body>
 </html>
+
