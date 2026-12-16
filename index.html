@@ -1,681 +1,310 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <link rel="icon" href="transp.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>A UNA VOZ</title>
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- FontAwesome para Iconos -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <!-- Google Fonts Inter y Playfair Display -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
-
-    <!-- PWA Web App Manifest -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0B192C">
+    <link rel="icon" href="img/carj.png" type="image/png">
+    <meta name="theme-color" content="#0d1117">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="A Una Voz - IPUC">
-    <link rel="apple-touch-icon" href="img/logo1.png">
 
-    <!-- CONFIGURACIÓN UNIFICADA DE TAILWIND -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: {
-                            800: '#0B192C',
-                            900: '#0D4A70',
-                            950: '#020106',
-                        },
-                        gold: {
-                            400: 'rgba(255, 255, 255, 0.85)',
-                            500: '#f1f1f1',
-                            600: '#fafa02',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    keyframes: {
-                        rotateBeam: {
-                            '0%': { transform: 'rotate(0deg)' },
-                            '100%': { transform: 'rotate(360deg)' }
-                        },
-                        marquee: {
-                            '0%': { transform: 'translateX(100%)' },
-                            '100%': { transform: 'translateX(-100%)' }
-                        }
-                    },
-                    animation: {
-                        'spin-slow': 'rotateBeam 3s linear infinite',
-                        'marquee-custom': 'marquee 14s linear infinite',
-                    }
-                }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: url('3.png') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100dvh;
+            color: #fff;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        /* Capa oscura que entra suavemente a los 5s para dar legibilidad al card */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(13,17,23,0.45) 0%, rgba(13,17,23,0.35) 50%, rgba(10,14,20,0.65) 100%);
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            animation: bgDim 1s ease forwards;
+            animation-delay: 4.8s;
+        }
+
+        @keyframes bgDim {
+            to { opacity: 1; }
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 16px 16px 88px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            width: 100%;
+        }
+
+        /* ========== CARD ULTRA TRANSPARENTE CON RETRASO DE 5s ========== */
+        .card {
+            position: relative;
+            background: rgba(13, 17, 23, 0.12); /* Casi totalmente transparente */
+            backdrop-filter: blur(6px);          /* Desenfoque suave para ver el fondo */
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 28px;
+            padding: 32px 22px;
+            text-align: center;
+            overflow: hidden;
+            box-shadow: 0 24px 48px -14px rgba(0,0,0,0.45);
+            
+            /* Entrada después de 5 segundos */
+            opacity: 0;
+            visibility: hidden;
+            animation: cardIn 0.85s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+            animation-delay: 5s;
+        }
+
+        @keyframes cardIn {
+            0% { 
+                opacity: 0; 
+                visibility: visible;
+                transform: translateY(32px) scale(0.96); 
+            }
+            100% { 
+                opacity: 1; 
+                visibility: visible;
+                transform: translateY(0) scale(1); 
             }
         }
-    </script>
 
-    <!-- ESTILOS CSS PROFESIONALES -->
-    <style>
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 5px;
-            height: 5px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.6);
-            border-radius: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #f59e0b;
-        }
-
-        /* Efecto de borde brillante giratorio (Border Beam) */
-        .glow-border-wrapper {
-            position: relative;
-            border-radius: 9999px;
-            overflow: hidden;
-            padding: 1.5px;
-        }
-        .glow-border-beam {
+        .card::before {
+            content: '';
             position: absolute;
-            inset: -50%;
-            background: conic-gradient(from 0deg at 50% 50%, transparent 0%, transparent 60%, #F3C623 85%, #fff 100%);
-            animation: rotateBeam 3s linear infinite;
+            top: 0; left: -120%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(188,255,32,0.35), transparent);
+            transition: left 0.7s ease;
+            pointer-events: none;
+        }
+        .card:hover::before { left: 120%; }
+
+        /* Borde luminoso animado */
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            padding: 1px;
+            background: conic-gradient(from var(--angle, 0deg), rgba(221,255,3,0.9), transparent 30%, transparent 70%, rgba(221,255,3,0.9));
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.75;
+            animation: borderSpin 5s linear infinite;
+            pointer-events: none;
         }
 
-        @keyframes messageSlide {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
+        @property --angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
         }
-        .animate-message {
-            animation: messageSlide 0.22s ease-out;
+        @keyframes borderSpin { to { --angle: 360deg; } }
+
+        /* ========== TITLE ========== */
+        .kicker {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: #ddff03;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(13, 17, 23, 0.45);
+            border: 1px solid rgba(221,255,3,0.45);
+            text-shadow: 0 0 10px rgba(221,255,3,0.65);
+            margin-bottom: 14px;
+            animation: kickerGlow 2.6s ease-in-out infinite;
+        }
+        @keyframes kickerGlow {
+            0%,100% { box-shadow: 0 0 0 0 rgba(221,255,3,0.35), inset 0 0 12px rgba(221,255,3,0.12); }
+            50%     { box-shadow: 0 0 0 8px rgba(221,255,3,0), inset 0 0 12px rgba(221,255,3,0.22); }
         }
 
-        @keyframes typingBounce {
-            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
-            30% { transform: translateY(-6px); opacity: 1; }
+        .main-title {
+            display: block;
+            font-size: clamp(2.2rem, 10vw, 3.4rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            background: linear-gradient(90deg, #ffffff, #ddff03 25%, #25fd08 45%, #4facfe 65%, #ddff03 85%, #ffffff);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 4s linear infinite;
+            filter: drop-shadow(0 2px 12px rgba(0,0,0,0.85)) drop-shadow(0 0 18px rgba(221,255,3,0.35));
         }
-        .typing-dot {
-            animation: typingBounce 1.4s infinite;
+        @keyframes shine { to { background-position: 300% center; } }
+
+        /* Divider con punto luminoso */
+        .title-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 14px 0 16px;
+        }
+        .title-divider::before,
+        .title-divider::after {
+            content: '';
+            height: 1px;
+            width: 48px;
+            background: linear-gradient(90deg, transparent, rgba(221,255,3,0.8), transparent);
+        }
+        .title-divider span {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #ddff03;
+            box-shadow: 0 0 12px #ddff03;
+            animation: dotPulse 1.6s ease-in-out infinite;
+        }
+        @keyframes dotPulse {
+            0%,100% { transform: scale(1); opacity: 1; }
+            50%     { transform: scale(0.6); opacity: 0.5; }
+        }
+
+        .card p {
+            color: #fff;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.95), 0 0 4px rgba(0,0,0,0.8);
+            font-size: 0.98rem;
+            font-weight: 600;
+            margin: 0 auto 24px;
+            max-width: 30ch;
+            line-height: 1.5;
+        }
+
+        /* ========== BOTÓN ========== */
+        .card .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 290px;
+            min-height: 52px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            font-size: 0.92rem;
+            color: #fff;
+            background: linear-gradient(135deg, #54a0ff, #2e86de);
+            box-shadow: 0 10px 24px -6px rgba(0,0,0,0.55), 0 0 0 0 rgba(84,160,255,0.6);
+            transition: transform 0.2s ease, box-shadow 0.3s ease, filter 0.25s ease;
+            animation: btnPulse 2.4s ease-in-out infinite;
+        }
+        @keyframes btnPulse {
+            0%,100% { box-shadow: 0 10px 24px -6px rgba(0,0,0,0.55), 0 0 0 0 rgba(84,160,255,0.55); }
+            50%     { box-shadow: 0 10px 24px -6px rgba(0,0,0,0.55), 0 0 0 14px rgba(84,160,255,0); }
+        }
+        .card .btn i { transition: transform 0.25s ease; }
+        .card .btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            filter: brightness(1.06);
+        }
+        .card .btn:hover i { transform: translateX(3px) rotate(-8deg); }
+        .card .btn:active { transform: scale(0.97); }
+
+        /* ========== BARRA INFERIOR ========== */
+        .bottom-app-bar {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            z-index: 50;
+            background: rgba(13,17,23,0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255,255,255,0.12);
+            padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+        }
+        .bottom-app-inner {
+            max-width: 520px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .bottom-brand {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.85);
+            font-weight: 600;
+        }
+        .bottom-brand span { color: #ddff03; font-weight: 800; }
+
+        /* ========== DESKTOP ========== */
+        @media (min-width: 768px) {
+            .app-shell { max-width: 640px; padding: 28px 24px 96px; }
+            .card { padding: 40px 32px; }
         }
     </style>
 </head>
-<body class="bg-navy-950 text-slate-100 font-sans antialiased flex flex-col min-h-dvh relative selection:bg-amber-400 selection:text-navy-950">
+<body>
 
-    <!-- HEADER COMPACTO PARA MÓVIL Y ESCRITORIO -->
-    <header class="sticky top-0 z-40 w-full bg-navy-900/95 text-white backdrop-blur border-b border-slate-800 shadow-lg">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-14 sm:h-20">
-                <!-- Logo -->
-                <a href="index.html" class="flex items-center space-x-2.5 sm:space-x-3 group min-w-0">
-                    <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-lg bg-gradient-to-tr from-gold-500 to-amber-300 flex items-center justify-center text-navy-900 font-bold shadow-md shadow-gold-500/20 group-hover:scale-105 transition-transform overflow-hidden flex-shrink-0">
-                        <img src="1.png" onerror="this.onerror=null; this.src='transp.png';" alt="Logo" class="w-full h-full object-cover">
-                    </div>
-                    <div class="min-w-0">
-                        <span class="text-base sm:text-xl font-bold tracking-tight text-white block leading-tight">
-                            A UNA <span class="text-amber-400 font-light">VOZ</span>
-                        </span>
-                        <div class="w-36 sm:w-56 overflow-hidden whitespace-nowrap">
-                            <div class="inline-block animate-marquee-custom">
-                                <span class="text-[9px] sm:text-[10px] text-slate-300 uppercase tracking-widest block">
-                                    ASISTENTE VIRTUAL · PARA MÚSICOS Y LÍDERES DE ALABANZA (recopilación Jilson y Luisa García)
-                                </span>
-                            </div>
-                        </div>
-                    </div>
+    <div class="app-shell">
+        <main class="grid-container">
+            <div class="card inventario">
+                <span class="kicker">Bienvenido a nuestra app</span>
+                <h1 class="main-title">A UNA VOZ</h1>
+                <div class="title-divider"><span></span></div>
+                <p>Organiza listas de canciones por tonos</p>
+                <a href="2.html" class="btn">
+                    <i class="fa-solid fa-music"></i>
+                    <span>COROS RAPIDOS DE ALABANZA</span>
                 </a>
+<br>
+<br>
+<br>
+                 <a href="3.html" class="btn">
+                    <i class="fa-solid fa-music"></i>
+                    <span>ADORACION BALADAS Y OTROS </span>
+                </a>
+            </div>
+        </main>
+    </div>
 
-                <!-- Botón Reiniciar -->
-                <div class="flex items-center gap-2 flex-shrink-0">
-                    <div class="glow-border-wrapper shadow-lg shadow-amber-500/10">
-                        <div class="glow-border-beam"></div>
-                        <button type="button" onclick="resetChat()" class="relative z-10 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-navy-900 text-amber-300 hover:text-white transition-all font-semibold flex items-center space-x-1.5 text-xs sm:text-sm">
-                            <i class="fa-solid fa-rotate-right text-amber-400 text-xs"></i>
-                            <span>Reiniciar</span>
-                        </button>
-                    </div>
-                </div>
+    <nav class="bottom-app-bar" aria-label="Barra de aplicación">
+        <div class="bottom-app-inner">
+            <div class="bottom-brand">
+                <span>Aria$oftware</span> · Jhon Dainer Arias © 2026
             </div>
         </div>
-    </header>
+    </nav>
 
-    <!-- CONTENIDO PRINCIPAL ADAPTADO A MÓVIL -->
-    <main class="flex-grow relative bg-gradient-to-b from-navy-900 via-navy-800 to-navy-950 py-2 sm:py-6 px-1.5 sm:px-6 overflow-hidden flex items-center justify-center">
-        <!-- Fondo decorativo -->
-        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#F3C623_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
-        <div class="absolute -top-40 -right-40 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute top-1/2 -left-40 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="w-full max-w-4xl relative z-10">
-            <!-- CONTENEDOR DEL CHAT MUSICAL -->
-            <div class="bg-slate-900/95 backdrop-blur-xl border border-amber-500/30 rounded-2xl sm:rounded-3xl shadow-2xl shadow-black/80 overflow-hidden flex flex-col h-[calc(100dvh-4.25rem)] sm:h-[82vh] min-h-[480px]">
-
-                <!-- Cabecera del Asistente -->
-                <div class="bg-gradient-to-r from-navy-900 via-slate-900 to-navy-800 px-3.5 sm:px-6 py-2.5 sm:py-4 border-b border-slate-800 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"></span>
-                        <div class="truncate">
-                            <span class="text-[11px] text-amber-300/90 ml-1.5 hidden xs:inline">· Guía de Tonos y Repertorio</span>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-2">
-                        <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] font-semibold">
-                            <i class="fa-solid fa-volume-high mr-1"></i> Audio de referencia activo
-                        </span>
-                        <button type="button" id="toggleTonesBtn" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-300 text-[11px] font-semibold transition flex items-center gap-1">
-                            <i class="fa-solid fa-music text-[10px]"></i>
-                            <span id="toggleTonesLabel">Ocultar tonos</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Área de Mensajes (ocupa el máximo espacio disponible) -->
-                <div id="chatMessages" class="flex-1 overflow-y-auto p-3 sm:p-6 space-y-3.5 custom-scrollbar bg-slate-950/40 scroll-smooth">
-                    <!-- Mensajes generados dinámicamente -->
-                </div>
-
-                <!-- Barra de Entrada -->
-                <div class="px-3 sm:px-6 py-2.5 bg-slate-900 border-t border-slate-800 flex items-center gap-2">
-                    <div class="relative flex-1">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                        <input
-                            type="text"
-                            id="messageInput"
-                            placeholder="Escribe una canción para buscar aquí..."
-                            autocomplete="off"
-                            class="w-full bg-slate-800/95 border border-slate-700 rounded-full pl-9 pr-3.5 py-2 sm:py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 transition"
-                        >
-                    </div>
-                    <button
-                        id="sendBtn"
-                        type="button"
-                        aria-label="Enviar mensaje"
-                        class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-navy-950 font-bold flex items-center justify-center shadow-lg shadow-amber-500/25 hover:brightness-110 active:scale-95 transition flex-shrink-0"
-                    >
-                        <i class="fas fa-paper-plane text-xs sm:text-sm"></i>
-                    </button>
-                </div>
-
-                <!-- Panel Compacto / Plegable de Tonos Musicales -->
-                <div id="toneButtons" class="px-3 sm:px-6 py-2.5 bg-navy-950/95 border-t border-slate-800/90 space-y-2 transition-all">
-                    <!-- Fila de Tonos Mayores (scroll horizontal en móvil para no ocupar 4 líneas) -->
-                    <div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 sm:pb-0 sm:flex-wrap">
-                        <span class="text-[10px] uppercase tracking-wider font-bold text-amber-400 mr-0.5 flex-shrink-0">Mayores:</span>
-                        <button type="button" data-tone="do mayor" class="tone-btn flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-amber-500/15 text-amber-200 border border-amber-500/30 active:bg-amber-400 active:text-navy-950 hover:bg-amber-400 hover:text-navy-950 hover:font-bold transition">Do Mayor</button>
-                        <button type="button" data-tone="re mayor" class="tone-btn flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-amber-500/15 text-amber-200 border border-amber-500/30 active:bg-amber-400 active:text-navy-950 hover:bg-amber-400 hover:text-navy-950 hover:font-bold transition">Re Mayor</button>
-                        <button type="button" data-tone="mi mayor" class="tone-btn flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-amber-500/15 text-amber-200 border border-amber-500/30 active:bg-amber-400 active:text-navy-950 hover:bg-amber-400 hover:text-navy-950 hover:font-bold transition">Mi Mayor</button>
-                        <button type="button" data-tone="fa mayor" class="tone-btn flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-amber-500/15 text-amber-200 border border-amber-500/30 active:bg-amber-400 active:text-navy-950 hover:bg-amber-400 hover:text-navy-950 hover:font-bold transition">Fa Mayor</button>
-                        <button type="button" data-tone="sol mayor" class="tone-btn flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-amber-500/15 text-amber-200 border border-amber-500/30 active:bg-amber-400 active:text-navy-950 hover:bg-amber-400 hover:text-navy-950 hover:font-bold transition">Sol Mayor</button>
-                        <button type="button" data-tone="la mayor" class="tone-btn flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-amber-500/15 text-amber-200 border border-amber-500/30 active:bg-amber-400 active:text-navy-950 hover:bg-amber-400 hover:text-navy-950 hover:font-bold transition">La Mayor</button>
-                        <button type="button" data-tone="si mayor" class="tone-btn flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-amber-500/15 text-amber-200 border border-amber-500/30 active:bg-amber-400 active:text-navy-950 hover:bg-amber-400 hover:text-navy-950 hover:font-bold transition">Si Mayor</button>
-                    </div>
-
-                    <!-- Fila de Tonos Menores + Botón Nuevas Listas -->
-                    <div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 sm:pb-0 sm:flex-wrap">
-                        <span class="text-[10px] uppercase tracking-wider font-bold text-sky-400 mr-0.5 flex-shrink-0">Menores:</span>
-                        <button type="button" data-tone="do menor" class="tone-btn flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-sky-500/15 text-sky-200 border border-sky-500/30 active:bg-sky-400 active:text-navy-950 hover:bg-sky-400 hover:text-navy-950 hover:font-bold transition">Do Menor</button>
-                        <button type="button" data-tone="re menor" class="tone-btn flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-sky-500/15 text-sky-200 border border-sky-500/30 active:bg-sky-400 active:text-navy-950 hover:bg-sky-400 hover:text-navy-950 hover:font-bold transition">Re Menor</button>
-                        <button type="button" data-tone="mi menor" class="tone-btn flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-sky-500/15 text-sky-200 border border-sky-500/30 active:bg-sky-400 active:text-navy-950 hover:bg-sky-400 hover:text-navy-950 hover:font-bold transition">Mi Menor</button>
-                        <button type="button" data-tone="fa menor" class="tone-btn flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-sky-500/15 text-sky-200 border border-sky-500/30 active:bg-sky-400 active:text-navy-950 hover:bg-sky-400 hover:text-navy-950 hover:font-bold transition">Fa Menor</button>
-                        <button type="button" data-tone="sol menor" class="tone-btn flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-sky-500/15 text-sky-200 border border-sky-500/30 active:bg-sky-400 active:text-navy-950 hover:bg-sky-400 hover:text-navy-950 hover:font-bold transition">Sol Menor</button>
-                        <button type="button" data-tone="la menor" class="tone-btn flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-sky-500/15 text-sky-200 border border-sky-500/30 active:bg-sky-400 active:text-navy-950 hover:bg-sky-400 hover:text-navy-950 hover:font-bold transition">La Menor</button>
-                        <button type="button" data-tone="si menor" class="tone-btn flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-sky-500/15 text-sky-200 border border-sky-500/30 active:bg-sky-400 active:text-navy-950 hover:bg-sky-400 hover:text-navy-950 hover:font-bold transition">Si Menor</button>
-
-                        <button type="button" id="creadorBtn" class="creador-btn flex-shrink-0 sm:ml-auto px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-gradient-to-r from-amber-400 to-amber-500 text-navy-950 shadow-md shadow-amber-500/20 hover:brightness-110 transition flex items-center gap-1">
-                            <i class="fa-solid fa-plus-circle"></i>
-                            <span>Nuevas listas</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- FOOTER COMPACTO -->
-    <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 py-3 sm:py-5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-1.5 text-center sm:text-left">
-            <span class="text-xs font-bold text-white tracking-tight">
-                <span class="text-amber-400">Aria$oftware</span> · design - Jhon Dainer Arias © 2026
-            </span>
-        </div>
-    </footer>
-
-    <!-- LÓGICA COMPLETA DEL ORGANIZADOR MUSICAL -->
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const chatMessages = document.getElementById('chatMessages');
-            const messageInput = document.getElementById('messageInput');
-            const sendBtn = document.getElementById('sendBtn');
-            const toneButtons = document.querySelectorAll('.tone-btn');
-            const creadorBtn = document.getElementById('creadorBtn');
-            const tonePanel = document.getElementById('toneButtons');
-            const toggleTonesBtn = document.getElementById('toggleTonesBtn');
-            const toggleTonesLabel = document.getElementById('toggleTonesLabel');
-
-            let tonesCollapsed = false;
-
-            // ============================================
-            // REPRODUCTOR DE AUDIO
-            // ============================================
-            const audioPlayer = new Audio();
-
-            // ============================================
-            // BASE DE DATOS DE CANCIONES (14 TONOS COMPLETOS)
-            // ============================================
-            const songsByTone = {
-                "do mayor": [
-                    "El Espíritu de Dios se mueve", "En ese nombre", "La sangre de Cristo",
-                    "Qué bueno es Jesucristo", "Solamente en Cristo", "El amor de Dios",
-                    "El gozo de Jehová", "Hay una fiesta", "Un altar", "Si toda Colombia",
-                    "Oh qué regalo", "Vamos a alabar", "Ya viene Cristo"
-                ],
-                "re mayor": [
-                    "En esta reunión", "Espíritu de Dios desciende", "Los salvados cantan",
-                    "Tu misericordia", "No hay Dios", "Hay un pueblo", "Jacob luchó",
-                    "Mirad bendecid", "Mi corazón contento", "Soy libertado",
-                    "El Espíritu Santo que", "Yo tengo el Cristo vivo", "El culto de hoy",
-                    "Testifiquemos", "Estamos de fiesta", "La iglesia es tuya",
-                    "Quién dijo que no", "Si has conocido al Señor", "Yo quiero un avivamiento",
-                    "Dale un toque", "Te alabarán oh Jehová", "El nombre de Jesús es dulce",
-                    "Esta es una fiesta", "Siento que me lleno"
-                ],
-                "mi mayor": [
-                    "Honra y gloria", "Yo siento gozo", "Hay un motivo",
-                    "Jehová está en su templo", "Vamos por montes", "Soy feliz",
-                    "El es el gran yo soy", "Una vez andaba yo"
-                ],
-                "fa mayor": ["NO HAY CANCIONES EN ESTE TONO"],
-                "sol mayor": [
-                    "Es un canto de", "La fuente", "Mirad cuán bueno",
-                    "Si mi pueblo se humilla", "Si quito la mirada", "Viva el evangelio",
-                    "Yo siento en mí", "Yo quiero sentir", "El Cristo de poder",
-                    "Yo vine a adorar a Dios"
-                ],
-                "la mayor": [
-                    "Estoy alegre", "La dulce presencia", "Por todo el mundo",
-                    "Yo vengo a tu presencia", "Gracias Señor", "Quién como tú",
-                    "Damos gracias al Señor", "Yo vivo porque Cristo", "Oh qué alegría"
-                ],
-                "si mayor": ["NO HAY CANCIONES EN ESTE TONO"],
-                "do menor": [
-                    "Este avivamiento", "Esta alabanza es", "Qué bonito es",
-                    "Yo he creído", "Te espero", "Gocémonos"
-                ],
-                "re menor": [
-                    "Vamos a romper", "Adoremos al Rey", "Santo dicen",
-                    "La alabanza a Dios", "En el altar de Dios", "Para ti oh Señor",
-                    "La fortaleza", "El Cristo de Nazaret", "Enviado soy de Dios"
-                ],
-                "mi menor": [
-                    "Jesucristo es tan", "El León de Judá", "Sin Dios nada"
-                ],
-                "fa menor": [
-                    "Clamor de justicia", "El fuego de Dios", "Restauración",
-                    "El corazón contrito"
-                ],
-                "sol menor": [
-                    "Estoy aquí desesperado por ti", "Yo navegaré"
-                ],
-                "la menor": [
-                    "La única razón", "Todo lo que respire", "Hay muchas formas"
-                ],
-                "si menor": [
-                    "Hay victoria", "Una zarza", "Vamos escalando",
-                    "Somos más que vencedores", "Yo me alegré", "Aunque un ejército"
-                ]
-            };
-
-            // ============================================
-            // PLEGAR / MOSTRAR PANEL DE TONOS
-            // ============================================
-            function setTonesCollapsed(collapsed) {
-                tonesCollapsed = collapsed;
-                if (tonesCollapsed) {
-                    tonePanel.classList.add('hidden');
-                    toggleTonesLabel.textContent = 'Ver tonos';
-                } else {
-                    tonePanel.classList.remove('hidden');
-                    toggleTonesLabel.textContent = 'Ocultar tonos';
-                }
-            }
-
-            if (toggleTonesBtn) {
-                toggleTonesBtn.addEventListener('click', () => {
-                    setTonesCollapsed(!tonesCollapsed);
-                });
-            }
-
-            // ============================================
-            // FUNCIONES DEL CHAT
-            // ============================================
-            function addMessage(text, isUser = true, isSongList = false, tone = '', highlightedSong = '') {
-                const messageDiv = document.createElement('div');
-                messageDiv.className = `flex gap-2.5 animate-message ${isUser ? 'flex-row-reverse' : 'items-start'}`;
-
-                if (isUser) {
-                    messageDiv.innerHTML = `
-                        <div class="max-w-[85%] sm:max-w-[75%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-gradient-to-r from-amber-400 to-amber-500 text-navy-950 font-medium text-xs sm:text-sm shadow-lg shadow-amber-500/15 break-words">
-                            <div>${escapeHtml(text)}</div>
-                            <div class="text-[10px] mt-1 text-navy-900/70 font-semibold text-right">
-                                <i class="far fa-clock mr-1"></i>${getCurrentTime()}
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    let bubbleContent = text;
-
-                    if (isSongList && tone && songsByTone[tone]) {
-                        const songs = songsByTone[tone];
-                        let songListHTML = `
-                            <div class="mt-2.5 pt-2.5 border-t border-slate-700/80">
-                                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-2">
-                                    🎵 ${songs.length} canciones en <span class="underline">${escapeHtml(tone)}</span>:
-                                </div>
-                                <ul class="space-y-1 text-slate-200 text-xs sm:text-sm">
-                        `;
-                        songs.forEach(song => {
-                            const isMatch = highlightedSong && song.toLowerCase() === highlightedSong.toLowerCase();
-                            const itemClasses = isMatch
-                                ? "flex items-start gap-2 bg-amber-500/20 border border-amber-400 text-amber-200 font-bold px-2.5 py-1.5 rounded-xl shadow"
-                                : "flex items-start gap-2 bg-slate-900/75 border border-slate-700/60 px-2.5 py-1.5 rounded-xl";
-
-                            songListHTML += `
-                                <li class="${itemClasses}">
-                                    <span class="text-amber-400 mt-0.5 flex-shrink-0">${isMatch ? '⭐' : '🎵'}</span>
-                                    <span>${escapeHtml(song)}</span>
-                                </li>
-                            `;
-                        });
-                        songListHTML += `</ul></div>`;
-                        bubbleContent += songListHTML;
-                    }
-
-                    messageDiv.innerHTML = `
-                        <img src="log.png" onerror="this.onerror=null; this.src='1.png';" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover border border-amber-500/40 bg-navy-900 flex-shrink-0 shadow" alt="jhondMusic">
-                        <div class="max-w-[88%] sm:max-w-[80%] px-3.5 py-3 rounded-2xl rounded-bl-sm bg-slate-800/95 border border-slate-700/80 text-slate-100 text-xs sm:text-sm leading-relaxed shadow-xl break-words">
-                            <div>${bubbleContent}</div>
-                            <div class="text-[10px] mt-1.5 text-slate-400">
-                                <i class="far fa-clock mr-1"></i>${getCurrentTime()}
-                            </div>
-                        </div>
-                    `;
-                }
-
-                chatMessages.appendChild(messageDiv);
-                scrollToBottom();
-            }
-
-            function showTypingIndicator() {
-                hideTypingIndicator();
-                const typingDiv = document.createElement('div');
-                typingDiv.className = 'flex items-start gap-2.5 animate-message';
-                typingDiv.id = 'typingIndicator';
-                typingDiv.innerHTML = `
-                    <img src="jhon.jpeg" onerror="this.onerror=null; this.src='1.png';" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover border border-amber-500/40 bg-navy-900 flex-shrink-0" alt="Bot">
-                    <div class="flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-800/90 border border-slate-700/80 rounded-2xl rounded-bl-sm">
-                        <span class="w-2 h-2 bg-amber-400 rounded-full typing-dot"></span>
-                        <span class="w-2 h-2 bg-amber-400 rounded-full typing-dot" style="animation-delay: 0.2s;"></span>
-                        <span class="w-2 h-2 bg-amber-400 rounded-full typing-dot" style="animation-delay: 0.4s;"></span>
-                    </div>
-                `;
-                chatMessages.appendChild(typingDiv);
-                scrollToBottom();
-            }
-
-            function hideTypingIndicator() {
-                const indicator = document.getElementById('typingIndicator');
-                if (indicator) indicator.remove();
-            }
-
-            // ============================================
-            // REPRODUCIR AUDIO DE REFERENCIA DEL TONO
-            // ============================================
-            function playToneAudio(tone) {
-                const normalizedTone = tone.toLowerCase().trim();
-                let audioFileName = normalizedTone.includes("mayor")
-                    ? normalizedTone.replace(" mayor", "")
-                    : normalizedTone.replace(" menor", "_m");
-
-                const audioMap = {
-                    "do": "do", "re": "re", "mi": "mi",
-                    "fa": "fa", "sol": "sol", "la": "la", "si": "si"
-                };
-
-                if (audioMap[audioFileName]) {
-                    audioFileName = audioMap[audioFileName];
-                }
-
-                try {
-                    audioPlayer.src = `audios/${audioFileName}.mp3`;
-                    audioPlayer.play().catch(() => {
-                        console.warn("⚠️ Audio no disponible para:", audioFileName);
-                    });
-                } catch (error) {
-                    console.warn("Error al reproducir audio:", error);
-                }
-            }
-
-            // ============================================
-            // INFORMACIÓN DEL CREADOR / INCLUIR NUEVAS LISTAS
-            // ============================================
-            function mostrarInfoCreador() {
-                addMessage("👨‍💻 ¿Cómo puedo incluir nuevas listas de canciones?", true);
-
-                const msg = `
-                    ¡Excelente pregunta!
-                    <br>
-                    Fui creado por <strong class="text-amber-300">JHON DAINER ARIAS</strong>.
-                    <br>
-                    Si tienes listados de canciones que quieras incluir en el repertorio:
-                    <br>
-                    📞 Contáctalo al: <strong class="text-amber-300">313 809 4678</strong>
-                    <br>
-                    📧 Email: <strong class="text-amber-300">jhondainerarias@gmail.com</strong>
-                `;
-                addMessage(msg, false);
-            }
-
-            // ============================================
-            // MENSAJE DE BIENVENIDA DIRECTO
-            // ============================================
-            function showWelcomeMessage() {
-                const welcomeMsg = `
-                    ¡Hola! Soy tu <strong class="text-amber-300">Asistente Musical</strong> <strong class="text-white"></strong>.
-                    <span class="text-xs sm:text-sm text-slate-200 block mt-2 leading-relaxed">
-                        🗒️ Organicemos una lista de canciones, haz clic en un tono de la parte de abajo y aparece el listado de canciones por ese tono,
-                        <br>
-                        <strong>opción 2:</strong> puedes también <strong class="text-amber-300">escribir una canción</strong>, yo te digo el tono, <strong class="text-amber-200">y te doy una lista con esa canción</strong>.
-                    </span>
-                `;
-                addMessage(welcomeMsg, false);
-            }
-
-            // ============================================
-            // MOSTRAR CANCIONES POR TONO (OPCIÓN 1)
-            // ============================================
-            function showSongsByTone(tone) {
-                showTypingIndicator();
-
-                setTimeout(() => {
-                    hideTypingIndicator();
-
-                    const normalizedTone = tone.toLowerCase().trim();
-
-                    if (songsByTone[normalizedTone]) {
-                        playToneAudio(normalizedTone);
-                        const songCount = songsByTone[normalizedTone].length;
-                        const msg = `🎶 Tono: <strong class="text-amber-300 uppercase">${escapeHtml(normalizedTone)}</strong> (${songCount} canciones)`;
-                        addMessage(msg, false, true, normalizedTone);
-                    } else {
-                        addMessage(`❌ No tengo canciones registradas en el tono <strong class="text-amber-300">${escapeHtml(normalizedTone)}</strong>.`, false);
-                    }
-                }, 350);
-            }
-
-            // ============================================
-            // BUSCAR CANCIÓN: INDICA EL TONO Y DA LA LISTA CON ESA CANCIÓN (OPCIÓN 2)
-            // ============================================
-            function searchSongs(query) {
-                const searchTerm = query.toLowerCase().trim();
-
-                if (searchTerm.length < 2) {
-                    addMessage("🔍 Escribe al menos 2 caracteres del nombre de la canción para buscar.", false);
-                    return;
-                }
-
-                showTypingIndicator();
-
-                setTimeout(() => {
-                    hideTypingIndicator();
-
-                    let matches = [];
-                    for (const tone in songsByTone) {
-                        songsByTone[tone].forEach(song => {
-                            if (song.toLowerCase().includes(searchTerm)) {
-                                matches.push({ song, tone });
-                            }
-                        });
-                    }
-
-                    if (matches.length > 0) {
-                        const tonesFound = [...new Set(matches.map(m => m.tone))];
-
-                        tonesFound.forEach(tone => {
-                            const matchedSongInTone = matches.find(m => m.tone === tone)?.song || '';
-                            const headerMsg = `
-                                🎵 Encontré <strong class="text-amber-300">"${escapeHtml(matchedSongInTone)}"</strong> en el tono <strong class="text-amber-300 uppercase">${escapeHtml(tone)}</strong>.
-                                <br>
-                                <span class="text-xs text-slate-300">Aquí tienes la lista de canciones de este tono:</span>
-                            `;
-                            addMessage(headerMsg, false, true, tone, matchedSongInTone);
-                        });
-                    } else {
-                        addMessage(`🥹 No encontré ninguna canción con "<em>${escapeHtml(searchTerm)}</em>" en el sistema.`, false);
-                    }
-                }, 400);
-            }
-
-            // ============================================
-            // PROCESAR MENSAJE DEL USUARIO
-            // ============================================
-            function processUserMessage(message) {
-                const trimmed = message.trim();
-                if (!trimmed) return;
-
-                addMessage(trimmed, true);
-                messageInput.value = "";
-
-                const toneMatch = trimmed.match(/\b(do|re|mi|fa|sol|la|si)\s*(mayor|menor)\b/i);
-                if (toneMatch) {
-                    const tone = `${toneMatch[1].toLowerCase()} ${toneMatch[2].toLowerCase()}`;
-                    showSongsByTone(tone);
-                    return;
-                }
-
-                if (
-                    trimmed.toLowerCase().includes('creador') ||
-                    trimmed.toLowerCase().includes('jhon') ||
-                    trimmed.toLowerCase().includes('arias') ||
-                    trimmed.toLowerCase().includes('quien te creó') ||
-                    trimmed.toLowerCase().includes('quién te creó') ||
-                    trimmed.toLowerCase().includes('nuevas listas')
-                ) {
-                    const msg = `
-                        👨‍💻 Fui creado por <strong class="text-amber-300">JHON DAINER ARIAS</strong>.
-                        <br><br>
-                        Si tienes listados de canciones que quieras incluir:
-                        <br>
-                        📞 Teléfono: <strong class="text-amber-300">313 809 4678</strong>
-                        <br>
-                        📧 Email: <strong class="text-amber-300">jhondainerarias@gmail.com</strong>
-                    `;
-                    addMessage(msg, false);
-                    return;
-                }
-
-                searchSongs(trimmed);
-            }
-
-            // ============================================
-            // UTILIDADES
-            // ============================================
-            function scrollToBottom() {
-                requestAnimationFrame(() => {
-                    chatMessages.scrollTop = chatMessages.scrollHeight;
-                });
-            }
-
-            function getCurrentTime() {
-                const now = new Date();
-                let hours = now.getHours();
-                let minutes = now.getMinutes();
-                const ampm = hours >= 12 ? 'PM' : 'AM';
-                hours = hours % 12 || 12;
-                minutes = minutes.toString().padStart(2, '0');
-                return `${hours}:${minutes} ${ampm}`;
-            }
-
-            function escapeHtml(text) {
-                const div = document.createElement('div');
-                div.textContent = text;
-                return div.innerHTML.replace(/\n/g, '<br>');
-            }
-
-            window.resetChat = function () {
-                chatMessages.innerHTML = '';
-                setTonesCollapsed(false);
-                showWelcomeMessage();
-            };
-
-            // ============================================
-            // EVENT LISTENERS
-            // ============================================
-            toneButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const tone = btn.getAttribute('data-tone');
-                    if (tone) showSongsByTone(tone);
-                });
-            });
-
-            if (creadorBtn) {
-                creadorBtn.addEventListener('click', () => {
-                    mostrarInfoCreador();
-                });
-            }
-
-            sendBtn.addEventListener('click', () => {
-                const message = messageInput.value.trim();
-                if (message) processUserMessage(message);
-                messageInput.focus();
-            });
-
-            messageInput.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') {
-                    const message = messageInput.value.trim();
-                    if (message) processUserMessage(message);
-                }
-            });
-
-            // Inicializar chat directamente
-            showWelcomeMessage();
-        });
-    </script>
 </body>
 </html>
-
-
