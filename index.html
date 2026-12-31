@@ -257,41 +257,12 @@
         .card .btn:active { transform: scale(0.97); }
 
         /* ========== BARRA INFERIOR ========== */
-        .bottom-app-bar {
-            position: fixed;
-            bottom: 0; left: 0; right: 0;
-            z-index: 50;
-            background: rgba(13,17,23,0.55);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-top: 1px solid rgba(255,255,255,0.12);
-            padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
-        }
-        .bottom-app-inner {
-            max-width: 520px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .bottom-brand {
-            font-size: 0.75rem;
-            color: rgba(255,255,255,0.85);
-            font-weight: 600;
-        }
-        .bottom-brand span { color: #ddff03; font-weight: 800; }
-
-        /* ========== DESKTOP ========== */
-        @media (min-width: 768px) {
-            .app-shell { max-width: 640px; padding: 28px 24px 96px; }
-            .card { padding: 40px 32px; }
-        }
-         .bottom-app-bar {
-        position: fixed; /* Déjalo en fixed si es un footer fijo abajo, o cámbialo a relative si va en el flujo normal */
+       .bottom-app-bar {
+        position: fixed;
         bottom: 0;
         left: 0;
         width: 100%;
-        background-color: #111827; /* Color oscuro elegante, cámbialo a tu gusto */
+        background-color: #111827;
         color: #f3f4f6;
         padding: 10px 0;
         overflow: hidden;
@@ -299,47 +270,44 @@
         border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .bottom-app-inner {
-        width: 100%;
-        overflow: hidden;
-    }
-
+    .bottom-app-inner,
     .marquee-container {
-        display: flex;
         width: 100%;
         overflow: hidden;
-        white-space: nowrap;
     }
 
     .marquee-content {
         display: flex;
-        align-items: center;
-        /* Velocidad: 15s (entre más segundos, más lento) */
-        animation: deslizarDerecha 15s linear infinite;
+        /* CLAVE: fuerza al contenedor a medir el ancho REAL de todos los textos */
+        width: max-content;
+        will-change: transform;
+        animation: deslizarDerecha 20s linear infinite;
     }
 
-    /* Pausa la animación cuando pasas el mouse por encima */
- 
+    .marquee-container:hover .marquee-content {
+        animation-play-state: paused;
+    }
 
     .bottom-brand {
         font-family: system-ui, -apple-system, sans-serif;
         font-size: 0.9rem;
-        display: inline-block;
-        padding-right: 2rem; /* Espacio entre repeticiones */
+        white-space: nowrap;
+        flex-shrink: 0; /* Evita que el texto se encoja en celulares */
+        padding-right: 2rem;
     }
 
     .bottom-brand span {
-        color: #38bdf8; /* Color destacado para "Diseño" y "Compilación" */
+        color: #38bdf8;
         font-weight: 600;
         text-transform: uppercase;
         font-size: 0.8rem;
         letter-spacing: 0.5px;
     }
 
-    /* Animación hacia la derecha */
+    /* Como hay 4 copias iguales, avanzar 25% (1 copia exacta) reinicia de forma invisible */
     @keyframes deslizarDerecha {
         0% {
-            transform: translateX(50%);
+            transform: translateX(25%);
         }
         100% {
             transform: translateX(0%);
@@ -371,24 +339,31 @@
         </main>
     </div>
 
-   <nav class="bottom-app-bar" aria-label="Barra de aplicación">
+  <nav class="bottom-app-bar" aria-label="Barra de aplicación">
     <div class="bottom-app-inner">
         <div class="marquee-container">
             <div class="marquee-content">
                 <div class="bottom-brand">
                     <span>Diseño</span> · Jhon Dainer Arias © 2026 &nbsp;|&nbsp; 
-                    <span>Compilación</span> · Luisa y Jilson García &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <span>Compilación</span> · Luisa y Jilson García &nbsp;&nbsp;&bull;&nbsp;&nbsp;
                 </div>
-                <!-- Copia idéntica para que el desplazamiento sea infinito y sin cortes -->
+                <!-- Copia idéntica para el bucle infinito -->
                 <div class="bottom-brand" aria-hidden="true">
                     <span>Diseño</span> · Jhon Dainer Arias © 2026 &nbsp;|&nbsp; 
-                    <span>Compilación</span> · Luisa y Jilson García &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <span>Compilación</span> · Luisa y Jilson García &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+                </div>
+                <!-- Tercera copia para asegurar pantallas muy anchas -->
+                <div class="bottom-brand" aria-hidden="true">
+                    <span>Diseño</span> · Jhon Dainer Arias © 2026 &nbsp;|&nbsp; 
+                    <span>Compilación</span> · Luisa y Jilson García &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+                </div>
+                <div class="bottom-brand" aria-hidden="true">
+                    <span>Diseño</span> · Jhon Dainer Arias © 2026 &nbsp;|&nbsp; 
+                    <span>Compilación</span> · Luisa y Jilson García &nbsp;&nbsp;&bull;&nbsp;&nbsp;
                 </div>
             </div>
         </div>
     </div>
 </nav>
-
 </body>
 </html>
-
