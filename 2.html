@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <link rel="icon" href="transp.png" type="image/png">
+    <link rel="icon" href="remove.png" type="image/png">
     <title>A UNA VOZ</title>
 
     <!-- Tailwind CSS -->
@@ -23,7 +23,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="A Una Voz - IPUC">
-    <link rel="apple-touch-icon" href="img/logo1.png">
+    <link rel="apple-touch-icon" href="2.png">
 
     <!-- CONFIGURACIÓN UNIFICADA DE TAILWIND -->
     <script>
@@ -46,7 +46,6 @@
                         sans: ['Inter', 'sans-serif'],
                         serif: ['Playfair Display', 'serif'],
                     },
-                    
                     keyframes: {
                         rotateBeam: {
                             '0%': { transform: 'rotate(0deg)' },
@@ -58,10 +57,9 @@
                         }
                     },
                     animation: {
-    'spin-slow': 'rotateBeam 1s linear infinite',
-    'marquee-custom': 'marquee 45s linear infinite',
-}
-
+                        'spin-slow': 'rotateBeam 1s linear infinite',
+                        'marquee-custom': 'marquee 45s linear infinite',
+                    }
                 }
             }
         }
@@ -413,220 +411,214 @@
             // BASE DE DATOS DE CANCIONES (14 TONOS COMPLETOS)
             // ============================================
             const songsByTone = {
-               
-  "do mayor": [
-    "Amo a mi Dios porque él me ama",
-    "Si salvo soy",
-    "Solamente en Cristo",
-    "Ya viene Cristo señales hay",
-    "Las aguas del río del jordán",
-    "Que bueno es Jesucristo él me salvó a mí",
-    "Se mueve la mano de Dios y su palabra es vida",
-    "Aquí en esta Iglesia de fe y de poder",
-    "Cuando Cristo vino a mi corazón",
-    "Esta fiesta, fiesta pentecostal",
-    "Estamos de fiesta con Jesús",
-    "Quien dijo que no, que no había victoria",
-    "Se mueve la mano de Dios",
-    "Si has conocido al Señor alábale",
-    "Siento que me lleno de poder",
-    "Somos el pueblo de Dios",
-    "Abre mis ojos oh Cristo",
-    "Tu misericordia es más grande que los cielos",
-    "Una mirada de fe",
-    "Vamos a alabar con panderos y danzas",
-    "Ama si quieres ser feliz",
-    "Bueno es alabarte Jehová y cantar salmos",
-    "Te alabarán oh Jehová todos los reyes de la tierra",
-    "Hay una fiesta, fiesta fiesta",
-    "Esta es la Iglesia del Señor",
-    "Espíritu de Dios desciende sobre mí",
-    "Eres tú la única razón"
-  ],
-  "re mayor": [
-    "Aquí está el santo espíritu con fuego celestial",
-    "Nos vamos a gozar, nos vamos a gozar",
-    "Siento que me lleno de poder",
-    "En está reunión Cristo está",
-    "Este culto va a estar maravilloso",
-    "Gozo, gozo yo quería",
-    "Soy libertado Gloria a Dios",
-    "Te vengo a decir",
-    "No hay Dios tan grande",
-    "Un fuego aquí, un fuego aquí",
-    "Yo le alabo de corazón, yo le alabo con mi voz",
-    "Ahora mismo Señor",
-    "Aquí en esta iglesia conocí a Jesús",
-    "Cristo no está muerto, la tumba está vacía",
-    "Haz de tu casa sobre la roca",
-    "Hay un motivo que es de grande gozo",
-    "Honra y Gloria te damos Señor",
-    "Jacob luchó con el angel (dámela Señor con tu gran poder)",
-    "Jacob luchó con el angel por una bendición (y luchando Jacob con el angel de Jehová)",
-    "Los salvados cantan y se alegran ya",
-    "Nos vamos a gozar, nos vamos",
-    "Salvo soy de seguro aleluya",
-    "Venceré por qué Él está conmigo",
-    "Yo tengo al Cristo vivo y su nombre es Jesús"
-    ],
-
-    "mi mayor": [
-    "Cristo me dijo que venía otra vez",
-    "Soy feliz Cristo me salvó",
-    "Alabad a Jehová, naciones todas pueblos todos",
-    "Alabaré, alabaré",
-    "Mirad bendecid a Jehová",
-    "Testifiquemos que solo en Cristo",
-    "Yo siento gozo en mi alma",
-    "Cuando pienso en lo lindo que es",
-    "Honra y Gloria",
-    "Pueblos todos batid las manos",
-    "Dale un toque de tu Gloria",
-    "Desciende aquí, desciende aquí",
-    "Digno de Gloria y de alabanza",
-    "Digno eres Señor de recibir la Gloria",
-    "Él es el Gran Yo Soy",
-    "Es Jesucristo Jehová la Roca",
-    "Estamos juntos otra vez",
-    "Hay una patria que Cristo nos tiene"
-  ],
-  "fa mayor": [
-    "Es Jesucristo Jehová la roca",
-    "Ven, ven espíritu divino",
-    "Aquel que caminó sobre las aguas (era una escalera)",
-    "Cristo la roca (Es cristo la roca, el ancla de mi fé)",
-    "El es gran Yo soy el alfa y la omega",
-    "Cristo rompe las cadenas",
-    "Cuando pienso en lo lindo que es",
-    "Yo siento en mí el Cristo",
-    "Yo siento paz y gozo en mi corazón",
-    "Oh, si quiero verle",
-    "Hay Poder en Jesús",
-    "A veces triste pero canto",
-    "Hay un motivo que es de grande gozo",
-    "Jehová está en su templo",
-    "Yo siento paz y gozo"
-  ],
-  "sol mayor": [
-    "Alguien está aquí",
-    "Oh qué alegría llegó el pentecostal",
-    "Con qué me presentaré ante Jehová",
-    "Ebenezer, hasta aquí nos ayudó Jehová",
-    "Edifiqué mi casa",
-    "Los ídolos no tienen poder",
-    "La fuente de arriba",
-    "Yo soy testigo del poder de Dios",
-    "Jehová está conmigo cuál poderoso gigante"
-  ],
-  "la mayor": [
-    "Ardiendo en fuego mi alma está",
-    "Damos gracias al Señor",
-    "El espiritu de Dios se mueve",
-    "En el hogar, en el hogar",
-    "En ese nombre hay poder",
-    "Ya viene cristo señales hay",
-    "Cuando andaba ausente",
-    "Es un canto de libertad",
-    "Yo no sé a lo que tú has venido",
-    "Esta Iglesia le canta y adora",
-    "Yo tengo un Dios muy muy grande",
-    "Yo quiero sentir el espíritu de Dios, el espíritu santo",
-    "Dios está aquí que precioso es",
-    "Clamando estoy a ti Señor",
-    "Para ti oh Señor",
-    "Yo he creído en un poder que no se toca",
-    "Esta alabanza es para alabar a Dios",
-    "Música del Cielo"
-  ],
-
-  "si menor": [
-    "Te exaltaré mi Dios",
-    "Te amo oh Jehová, fortaleza mía",
-    "Aunque otros canten para otros dioses",
-    "Grande es el Señor",
-    "Cántico Nuevo",
-    "Este avivamiento quien lo apagará",
-    "Grandes y maravillosas son tus obras",
-    "Vamos escalando peldaños",
-    "Venid todos",
-    "Majestuso victorioso",
-    "Cristo es la peña de Horeb",
-    "La presencia de Dios está aquí"
-    ],
-
-   "do menor":[
-    "Grandes y maravillosas son tus obras",
-    "La sola presencia de Cristo Jesús, al diablo lo quema",
-    "La presencia de Dios está aquí yo la siento en mí",
-    "Cuando los profetas clamaron a Baal",
-    "Te espero Señor, te espero",
-    "Santo, santo, santo",
-    "Eres Señor, vencedor el invensible (por eso yo te canto)",
-    "Aquí se siente la presencia de Dios",
-    "Santo, santo tú eres",
-    "Cántico nuevo",
-    "Yo celebraré y cantaré a él",
-    "Cuando el pueblo alaba a Dios",
-    "Somos más que vencedores",
-    "Hay victoria",
-    "Gózate delante del Señor",
-    "En el altar de Dios estarás tu velando",
-    "Este avivamiento quien lo apagará"
-    ],
-
-   "re menor":[
-    "Cuando el pueblo del Señor alaba a Dios",
-    "Un paso más, un paso más de fe",
-    "Pandero y Danza",
-    "Te alabaré, te alabaré con todo mi corazón",
-    "Aquí está el poderoso (Adoremos al Rey)",
-    "Vamos a romper las cadenas",
-    "Grande y fuerte",
-    "Cuando el Señor hiciere volver la cautividad",
-    "Fuego purificador",
-    "La fortaleza de mi vida",
-    "El Señor está en este lugar",
-    "El león de judá",
-    "En el altar de Dios el fuego está encendido",
-    "Aquí se canta",
-    "Un paso más de fe",
-    "Cuando el pueblo alaba a Dios suceden cosas",
-    "Mi Dios",
-    "Libre soy",
-    "Delante de tu presencia",
-    "Grande es el Señor el Rey del universo",
-    "Hay una llama que arde en mí"
-],
- "fa menor":[
-    "Aclamad a Dios con alegría toda la tierra",
-    ],
-    "sol menor":[
-    "Todo lo que respire",
-    "Santo, Santo tú eres",
-    "Jesucristo es tan grande no hay otro como Él",
-    "Elias oraba",
-    "El poderoso de Israel",
-    "Conmigo está el más grande",
-    "En los montes, en los valles",
-    "Derrama de tu fuego",
-],
-"la menor":[
-    "Dios donde quiera esta",
-    "Esta alabanza es para alabar a Dios",
-    "Aclamad a Dios con alegría",
-    "Todo lo que respire alaba a Jehová",
-    "Hay muchas formas de alabar tu nombre",
-    "Dios subió a su trono",
-    "Me gozaré en tu presencia",
-    "Jehová con todas mis fuerzas gritaré",
-    "Todo lo que respire alabe a Jehová",
-    "Si tuvieras fe como un grano de mostaza",
-    "Oh moradora de Sion",
-    "Hay muchas formas de alabar",
-    "Salmo 67"
-  ],
-}
-
+                "do mayor": [
+                    "Amo a mi Dios porque él me ama",
+                    "Si salvo soy",
+                    "Solamente en Cristo",
+                    "Ya viene Cristo señales hay",
+                    "Las aguas del río del jordán",
+                    "Que bueno es Jesucristo él me salvó a mí",
+                    "Se mueve la mano de Dios y su palabra es vida",
+                    "Aquí en esta Iglesia de fe y de poder",
+                    "Cuando Cristo vino a mi corazón",
+                    "Esta fiesta, fiesta pentecostal",
+                    "Estamos de fiesta con Jesús",
+                    "Quien dijo que no, que no había victoria",
+                    "Se mueve la mano de Dios",
+                    "Si has conocido al Señor alábale",
+                    "Siento que me lleno de poder",
+                    "Somos el pueblo de Dios",
+                    "Abre mis ojos oh Cristo",
+                    "Tu misericordia es más grande que los cielos",
+                    "Una mirada de fe",
+                    "Vamos a alabar con panderos y danzas",
+                    "Ama si quieres ser feliz",
+                    "Bueno es alabarte Jehová y cantar salmos",
+                    "Te alabarán oh Jehová todos los reyes de la tierra",
+                    "Hay una fiesta, fiesta fiesta",
+                    "Esta es la Iglesia del Señor",
+                    "Espíritu de Dios desciende sobre mí",
+                    "Eres tú la única razón"
+                ],
+                "re mayor": [
+                    "Aquí está el santo espíritu con fuego celestial",
+                    "Nos vamos a gozar, nos vamos a gozar",
+                    "Siento que me lleno de poder",
+                    "En está reunión Cristo está",
+                    "Este culto va a estar maravilloso",
+                    "Gozo, gozo yo quería",
+                    "Soy libertado Gloria a Dios",
+                    "Te vengo a decir",
+                    "No hay Dios tan grande",
+                    "Un fuego aquí, un fuego aquí",
+                    "Yo le alabo de corazón, yo le alabo con mi voz",
+                    "Ahora mismo Señor",
+                    "Aquí en esta iglesia conocí a Jesús",
+                    "Cristo no está muerto, la tumba está vacía",
+                    "Haz de tu casa sobre la roca",
+                    "Hay un motivo que es de grande gozo",
+                    "Honra y Gloria te damos Señor",
+                    "Jacob luchó con el angel (dámela Señor con tu gran poder)",
+                    "Jacob luchó con el angel por una bendición (y luchando Jacob con el angel de Jehová)",
+                    "Los salvados cantan y se alegran ya",
+                    "Nos vamos a gozar, nos vamos",
+                    "Salvo soy de seguro aleluya",
+                    "Venceré por qué Él está conmigo",
+                    "Yo tengo al Cristo vivo y su nombre es Jesús"
+                ],
+                "mi mayor": [
+                    "Cristo me dijo que venía otra vez",
+                    "Soy feliz Cristo me salvó",
+                    "Alabad a Jehová, naciones todas pueblos todos",
+                    "Alabaré, alabaré",
+                    "Mirad bendecid a Jehová",
+                    "Testifiquemos que solo en Cristo",
+                    "Yo siento gozo en mi alma",
+                    "Cuando pienso en lo lindo que es",
+                    "Honra y Gloria",
+                    "Pueblos todos batid las manos",
+                    "Dale un toque de tu Gloria",
+                    "Desciende aquí, desciende aquí",
+                    "Digno de Gloria y de alabanza",
+                    "Digno eres Señor de recibir la Gloria",
+                    "Él es el Gran Yo Soy",
+                    "Es Jesucristo Jehová la Roca",
+                    "Estamos juntos otra vez",
+                    "Hay una patria que Cristo nos tiene"
+                ],
+                "fa mayor": [
+                    "Es Jesucristo Jehová la roca",
+                    "Ven, ven espíritu divino",
+                    "Aquel que caminó sobre las aguas (era una escalera)",
+                    "Cristo la roca (Es cristo la roca, el ancla de mi fé)",
+                    "El es gran Yo soy el alfa y la omega",
+                    "Cristo rompe las cadenas",
+                    "Cuando pienso en lo lindo que es",
+                    "Yo siento en mí el Cristo",
+                    "Yo siento paz y gozo en mi corazón",
+                    "Oh, si quiero verle",
+                    "Hay Poder en Jesús",
+                    "A veces triste pero canto",
+                    "Hay un motivo que es de grande gozo",
+                    "Jehová está en su templo",
+                    "Yo siento paz y gozo"
+                ],
+                "sol mayor": [
+                    "Alguien está aquí",
+                    "Oh qué alegría llegó el pentecostal",
+                    "Con qué me presentaré ante Jehová",
+                    "Ebenezer, hasta aquí nos ayudó Jehová",
+                    "Edifiqué mi casa",
+                    "Los ídolos no tienen poder",
+                    "La fuente de arriba",
+                    "Yo soy testigo del poder de Dios",
+                    "Jehová está conmigo cuál poderoso gigante"
+                ],
+                "la mayor": [
+                    "Ardiendo en fuego mi alma está",
+                    "Damos gracias al Señor",
+                    "El espiritu de Dios se mueve",
+                    "En el hogar, en el hogar",
+                    "En ese nombre hay poder",
+                    "Ya viene cristo señales hay",
+                    "Cuando andaba ausente",
+                    "Es un canto de libertad",
+                    "Yo no sé a lo que tú has venido",
+                    "Esta Iglesia le canta y adora",
+                    "Yo tengo un Dios muy muy grande",
+                    "Yo quiero sentir el espíritu de Dios, el espíritu santo",
+                    "Dios está aquí que precioso es",
+                    "Clamando estoy a ti Señor",
+                    "Para ti oh Señor",
+                    "Yo he creído en un poder que no se toca",
+                    "Esta alabanza es para alabar a Dios",
+                    "Música del Cielo"
+                ],
+                "si menor": [
+                    "Te exaltaré mi Dios",
+                    "Te amo oh Jehová, fortaleza mía",
+                    "Aunque otros canten para otros dioses",
+                    "Grande es el Señor",
+                    "Cántico Nuevo",
+                    "Este avivamiento quien lo apagará",
+                    "Grandes y maravillosas son tus obras",
+                    "Vamos escalando peldaños",
+                    "Venid todos",
+                    "Majestuso victorioso",
+                    "Cristo es la peña de Horeb",
+                    "La presencia de Dios está aquí"
+                ],
+                "do menor": [
+                    "Grandes y maravillosas son tus obras",
+                    "La sola presencia de Cristo Jesús, al diablo lo quema",
+                    "La presencia de Dios está aquí yo la siento en mí",
+                    "Cuando los profetas clamaron a Baal",
+                    "Te espero Señor, te espero",
+                    "Santo, santo, santo",
+                    "Eres Señor, vencedor el invensible (por eso yo te canto)",
+                    "Aquí se siente la presencia de Dios",
+                    "Santo, santo tú eres",
+                    "Cántico nuevo",
+                    "Yo celebraré y cantaré a él",
+                    "Cuando el pueblo alaba a Dios",
+                    "Somos más que vencedores",
+                    "Hay victoria",
+                    "Gózate delante del Señor",
+                    "En el altar de Dios estarás tu velando",
+                    "Este avivamiento quien lo apagará"
+                ],
+                "re menor": [
+                    "Cuando el pueblo del Señor alaba a Dios",
+                    "Un paso más, un paso más de fe",
+                    "Pandero y Danza",
+                    "Te alabaré, te alabaré con todo mi corazón",
+                    "Aquí está el poderoso (Adoremos al Rey)",
+                    "Vamos a romper las cadenas",
+                    "Grande y fuerte",
+                    "Cuando el Señor hiciere volver la cautividad",
+                    "Fuego purificador",
+                    "La fortaleza de mi vida",
+                    "El Señor está en este lugar",
+                    "El león de judá",
+                    "En el altar de Dios el fuego está encendido",
+                    "Aquí se canta",
+                    "Un paso más de fe",
+                    "Cuando el pueblo alaba a Dios suceden cosas",
+                    "Mi Dios",
+                    "Libre soy",
+                    "Delante de tu presencia",
+                    "Grande es el Señor el Rey del universo",
+                    "Hay una llama que arde en mí"
+                ],
+                "fa menor": [
+                    "Aclamad a Dios con alegría toda la tierra"
+                ],
+                "sol menor": [
+                    "Todo lo que respire",
+                    "Santo, Santo tú eres",
+                    "Jesucristo es tan grande no hay otro como Él",
+                    "Elias oraba",
+                    "El poderoso de Israel",
+                    "Conmigo está el más grande",
+                    "En los montes, en los valles",
+                    "Derrama de tu fuego"
+                ],
+                "la menor": [
+                    "Dios donde quiera esta",
+                    "Esta alabanza es para alabar a Dios",
+                    "Aclamad a Dios con alegría",
+                    "Todo lo que respire alaba a Jehová",
+                    "Hay muchas formas de alabar tu nombre",
+                    "Dios subió a su trono",
+                    "Me gozaré en tu presencia",
+                    "Jehová con todas mis fuerzas gritaré",
+                    "Todo lo que respire alabe a Jehová",
+                    "Si tuvieras fe como un grano de mostaza",
+                    "Oh moradora de Sion",
+                    "Hay muchas formas de alabar",
+                    "Salmo 67"
+                ]
+            };
 
             // ============================================
             // PLEGAR / MOSTRAR PANEL DE TONOS
@@ -669,10 +661,22 @@
 
                     if (isSongList && tone && songsByTone[tone]) {
                         const songs = songsByTone[tone];
+                        const shareUrl = buildWhatsAppShareUrl(tone, songs, highlightedSong);
                         let songListHTML = `
                             <div class="mt-2.5 pt-2.5 border-t border-white/15">
-                                <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#ddff03] mb-2">
-                                    🎵 ${songs.length} canciones en <span class="underline">${escapeHtml(tone)}</span>:
+                                <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#ddff03]">
+                                        🎵 ${songs.length} canciones en <span class="underline">${escapeHtml(tone)}</span>:
+                                    </div>
+                                    <a
+                                        href="${shareUrl}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-[#25D366] text-[#0d1117] hover:brightness-110 transition shadow"
+                                    >
+                                        <i class="fa-brands fa-whatsapp text-xs"></i>
+                                        <span>WhatsApp</span>
+                                    </a>
                                 </div>
                                 <ul class="space-y-1 text-white text-xs sm:text-sm">
                         `;
@@ -779,18 +783,79 @@
             }
 
             // ============================================
-            // MENSAJE DE BIENVENIDA DIRECTO
+            // MENSAJE DE BIENVENIDA (SOLO UNA VEZ COMO MODAL)
             // ============================================
             function showWelcomeMessage() {
-                const welcomeMsg = `
-                    ¡DIOS TE BENDIGA! Soy tu <strong class="text-[#ddff03]">Asistente Musical</strong>.🎼🎹
-                    <span class="text-xs sm:text-sm text-white/95 block mt-2 leading-relaxed">
-                        haz clic en un tono de la parte de abajo y aparece el listado de canciones por ese tono,
-                        <br>
-                        <strong>opción 2:</strong> puedes también <strong class="text-[#ddff03]">escribir una canción</strong>, yo te digo el tono, <strong class="text-sky-300">y te doy una lista con esa canción</strong>.
-                    </span>
+                const storageKey = 'welcomeSeen_aunavoz_2';
+                if (localStorage.getItem(storageKey) === 'true') return;
+                if (document.getElementById('welcomeOverlay')) return;
+
+                const overlay = document.createElement('div');
+                overlay.id = 'welcomeOverlay';
+                overlay.setAttribute('role', 'dialog');
+                overlay.setAttribute('aria-modal', 'true');
+                overlay.style.cssText = `
+                    position: fixed;
+                    inset: 0;
+                    background: rgba(5, 10, 20, 0.78);
+                    backdrop-filter: blur(6px);
+                    -webkit-backdrop-filter: blur(6px);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 16px;
+                    z-index: 9999;
                 `;
-                addMessage(welcomeMsg, false);
+
+                overlay.innerHTML = `
+                    <div style="
+                        max-width: 360px;
+                        width: 100%;
+                        background: rgba(13, 20, 34, 0.96);
+                        border: 1px solid rgba(221, 255, 3, 0.55);
+                        border-radius: 22px;
+                        padding: 22px 20px;
+                        color: #fff;
+                        text-align: center;
+                        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 22px rgba(221, 255, 3, 0.14);
+                        font-family: 'Inter', sans-serif;
+                    ">
+                        <div style="font-size: 1.05rem; font-weight: 800; margin-bottom: 10px;">
+                            ¡DIOS TE BENDIGA! Soy tu <span style="color: #ddff03;">Asistente Musical</span>. 🎼🎹
+                        </div>
+                        <p style="font-size: 0.88rem; line-height: 1.5; color: rgba(255,255,255,0.92); margin-bottom: 18px;">
+                            Haz clic en un tono de la parte de abajo y aparece el listado de canciones por ese tono.
+                            <br><br>
+                            <strong>Opción 2:</strong> puedes también <strong style="color: #ddff03;">escribir una canción</strong>, yo te digo el tono, <strong style="color: #7dd3fc;">y te doy una lista con esa canción</strong>.
+                        </p>
+                        <button type="button" id="closeWelcomeBtn" style="
+                            background: linear-gradient(135deg, #54a0ff, #2e86de);
+                            color: #fff;
+                            border: none;
+                            border-radius: 999px;
+                            padding: 11px 24px;
+                            font-size: 0.9rem;
+                            font-weight: 800;
+                            cursor: pointer;
+                            width: 100%;
+                            box-shadow: 0 8px 20px rgba(46, 134, 222, 0.45);
+                        ">
+                            ¡Entendido!
+                        </button>
+                    </div>
+                `;
+
+                document.body.appendChild(overlay);
+
+                const cerrar = () => {
+                    localStorage.setItem(storageKey, 'true');
+                    overlay.remove();
+                };
+
+                document.getElementById('closeWelcomeBtn').addEventListener('click', cerrar);
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) cerrar();
+                });
             }
 
             // ============================================
@@ -902,6 +967,22 @@
             // ============================================
             // UTILIDADES
             // ============================================
+            function buildWhatsAppShareUrl(tone, songs, highlightedSong = '') {
+                const cleanTone = tone.toUpperCase();
+                const lines = [
+                    `🎶 *A UNA VOZ — Tono: ${cleanTone}* (${songs.length} canciones)`,
+                    ''
+                ];
+
+                songs.forEach((song, index) => {
+                    const isMatch = highlightedSong && song.toLowerCase() === highlightedSong.toLowerCase();
+                    lines.push(`${index + 1}. ${isMatch ? '⭐ ' : '🎵 '}${song}`);
+                });
+
+                lines.push('', '_Compartido desde A UNA VOZ_APP');
+                return `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
+            }
+
             function scrollToBottom() {
                 requestAnimationFrame(() => {
                     chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -927,7 +1008,6 @@
             window.resetChat = function () {
                 chatMessages.innerHTML = '';
                 setTonesCollapsed(false);
-                showWelcomeMessage();
             };
 
             // ============================================
@@ -959,9 +1039,10 @@
                 }
             });
 
-            // Inicializar chat directamente
+            // Mostrar modal de bienvenida solo una vez
             showWelcomeMessage();
         });
     </script>
 </body>
 </html>
+
