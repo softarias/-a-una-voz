@@ -1,20 +1,33 @@
 {
-  "name": "a una voz",
-  "short_name": "a una voz",
-  "start_url": "index.html",
+  "id": "./",
+  "name": "A UNA VOZ",
+  "short_name": "A UNA VOZ",
+  "description": "Organiza listas de canciones por tonos: coros rápidos de alabanza, adoración, baladas y más.",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#0f172a",
-  "theme_color": "#06b6d4",
+  "theme_color": "#0B192C",
+  "lang": "es",
   "icons": [
     {
       "src": "192x.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "512x.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "512x.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
