@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <link rel="icon" href="remove.png" type="image/png">
+    <link rel="icon" href="transp.png" type="image/png">
     <title>A UNA VOZ</title>
 
     <!-- Tailwind CSS -->
@@ -23,7 +23,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="A Una Voz - IPUC">
-    <link rel="apple-touch-icon" href="2.png">
+    <link rel="apple-touch-icon" href="img/logo1.png">
 
     <!-- CONFIGURACIÓN UNIFICADA DE TAILWIND -->
     <script>
@@ -270,7 +270,7 @@
                         <div class="w-40 sm:w-66 overflow-hidden whitespace-nowrap">
                             <div class="inline-block animate-marquee-custom">
                                 <span class="text-[9px] sm:text-[10px] text-slate-200 uppercase tracking-widest block" style="text-shadow: 0 1px 6px rgba(0,0,0,0.9);">
-                                    Salmos 34:3  Engrandeced a Jehová conmigo,  Y exaltemos a una voz su nombre.
+                                    Salmos 34:3  Engrandeced a Jehová conmigo,  Y exaltemos a una voz su nombre. 🎹🎼-----recopilación Jilson y Luisa García
                                 </span>
                             </div>
                         </div>
@@ -302,7 +302,7 @@
                     <div class="flex items-center gap-2.5 min-w-0">
                         <span class="inline-block w-2 h-2 rounded-full bg-[#ddff03] shadow-[0_0_10px_#ddff03]"></span>
                         <span class="text-[11px] sm:text-xs font-semibold text-[#ddff03] tracking-wide truncate" style="text-shadow: 0 1px 8px rgba(0,0,0,0.9);">
-                           COROS RAPIDOS DE ALABANZA
+                          coros de adoracion valadas y otros ritmos 
                         </span>
                     </div>
 
@@ -408,215 +408,187 @@
             const audioPlayer = new Audio();
 
             // ============================================
-            // BASE DE DATOS DE CANCIONES (14 TONOS COMPLETOS)
+            // BASE DE DATOS DE CANCIONES (ADORACIÓN, BALADAS Y OTROS)
             // ============================================
             const songsByTone = {
-                "do mayor": [
-                    "Amo a mi Dios porque él me ama",
-                    "Si salvo soy",
-                    "Solamente en Cristo",
-                    "Ya viene Cristo señales hay",
-                    "Las aguas del río del jordán",
-                    "Que bueno es Jesucristo él me salvó a mí",
-                    "Se mueve la mano de Dios y su palabra es vida",
-                    "Aquí en esta Iglesia de fe y de poder",
-                    "Cuando Cristo vino a mi corazón",
-                    "Esta fiesta, fiesta pentecostal",
-                    "Estamos de fiesta con Jesús",
-                    "Quien dijo que no, que no había victoria",
-                    "Se mueve la mano de Dios",
-                    "Si has conocido al Señor alábale",
-                    "Siento que me lleno de poder",
-                    "Somos el pueblo de Dios",
-                    "Abre mis ojos oh Cristo",
-                    "Tu misericordia es más grande que los cielos",
-                    "Una mirada de fe",
-                    "Vamos a alabar con panderos y danzas",
-                    "Ama si quieres ser feliz",
-                    "Bueno es alabarte Jehová y cantar salmos",
-                    "Te alabarán oh Jehová todos los reyes de la tierra",
-                    "Hay una fiesta, fiesta fiesta",
-                    "Esta es la Iglesia del Señor",
-                    "Espíritu de Dios desciende sobre mí",
-                    "Eres tú la única razón"
-                ],
-                "re mayor": [
-                    "Aquí está el santo espíritu con fuego celestial",
-                    "Nos vamos a gozar, nos vamos a gozar",
-                    "Siento que me lleno de poder",
-                    "En está reunión Cristo está",
-                    "Este culto va a estar maravilloso",
-                    "Gozo, gozo yo quería",
-                    "Soy libertado Gloria a Dios",
-                    "Te vengo a decir",
-                    "No hay Dios tan grande",
-                    "Un fuego aquí, un fuego aquí",
-                    "Yo le alabo de corazón, yo le alabo con mi voz",
-                    "Ahora mismo Señor",
-                    "Aquí en esta iglesia conocí a Jesús",
-                    "Cristo no está muerto, la tumba está vacía",
-                    "Haz de tu casa sobre la roca",
-                    "Hay un motivo que es de grande gozo",
-                    "Honra y Gloria te damos Señor",
-                    "Jacob luchó con el angel (dámela Señor con tu gran poder)",
-                    "Jacob luchó con el angel por una bendición (y luchando Jacob con el angel de Jehová)",
-                    "Los salvados cantan y se alegran ya",
-                    "Nos vamos a gozar, nos vamos",
-                    "Salvo soy de seguro aleluya",
-                    "Venceré por qué Él está conmigo",
-                    "Yo tengo al Cristo vivo y su nombre es Jesús"
-                ],
-                "mi mayor": [
-                    "Cristo me dijo que venía otra vez",
-                    "Soy feliz Cristo me salvó",
-                    "Alabad a Jehová, naciones todas pueblos todos",
-                    "Alabaré, alabaré",
-                    "Mirad bendecid a Jehová",
-                    "Testifiquemos que solo en Cristo",
-                    "Yo siento gozo en mi alma",
-                    "Cuando pienso en lo lindo que es",
-                    "Honra y Gloria",
-                    "Pueblos todos batid las manos",
-                    "Dale un toque de tu Gloria",
-                    "Desciende aquí, desciende aquí",
-                    "Digno de Gloria y de alabanza",
-                    "Digno eres Señor de recibir la Gloria",
-                    "Él es el Gran Yo Soy",
-                    "Es Jesucristo Jehová la Roca",
-                    "Estamos juntos otra vez",
-                    "Hay una patria que Cristo nos tiene"
-                ],
-                "fa mayor": [
-                    "Es Jesucristo Jehová la roca",
-                    "Ven, ven espíritu divino",
-                    "Aquel que caminó sobre las aguas (era una escalera)",
-                    "Cristo la roca (Es cristo la roca, el ancla de mi fé)",
-                    "El es gran Yo soy el alfa y la omega",
-                    "Cristo rompe las cadenas",
-                    "Cuando pienso en lo lindo que es",
-                    "Yo siento en mí el Cristo",
-                    "Yo siento paz y gozo en mi corazón",
-                    "Oh, si quiero verle",
-                    "Hay Poder en Jesús",
-                    "A veces triste pero canto",
-                    "Hay un motivo que es de grande gozo",
-                    "Jehová está en su templo",
-                    "Yo siento paz y gozo"
-                ],
-                "sol mayor": [
-                    "Alguien está aquí",
-                    "Oh qué alegría llegó el pentecostal",
-                    "Con qué me presentaré ante Jehová",
-                    "Ebenezer, hasta aquí nos ayudó Jehová",
-                    "Edifiqué mi casa",
-                    "Los ídolos no tienen poder",
-                    "La fuente de arriba",
-                    "Yo soy testigo del poder de Dios",
-                    "Jehová está conmigo cuál poderoso gigante"
+                "si mayor": [
+                    "De tal manera me amó",
+                    "Al estar ante ti",
+                    "Usa mi vida Señor",
+                    "Señor capacitame",
+                    "He decidido seguir a Cristo",
+                    "Digno es el Cordero de Dios",
+                    "Sobrenatural (Dios de mi Vida eres Dios)",
+                    "Rendido",
+                    "Al que debo",
+                    "porque tú eres bueno (Grande es tu fidelidad)",
+                    "Hay momentos en que palabras no alcanzan",
+                    "Oh tu fidelidad"
                 ],
                 "la mayor": [
-                    "Ardiendo en fuego mi alma está",
-                    "Damos gracias al Señor",
-                    "El espiritu de Dios se mueve",
-                    "En el hogar, en el hogar",
-                    "En ese nombre hay poder",
-                    "Ya viene cristo señales hay",
-                    "Cuando andaba ausente",
-                    "Es un canto de libertad",
-                    "Yo no sé a lo que tú has venido",
-                    "Esta Iglesia le canta y adora",
-                    "Yo tengo un Dios muy muy grande",
-                    "Yo quiero sentir el espíritu de Dios, el espíritu santo",
-                    "Dios está aquí que precioso es",
-                    "Clamando estoy a ti Señor",
-                    "Para ti oh Señor",
-                    "Yo he creído en un poder que no se toca",
-                    "Esta alabanza es para alabar a Dios",
-                    "Música del Cielo"
+                    "Que dulce es tu presencia",
+                    "Entera consagración",
+                    "Si yo llevo las nuevas",
+                    "Pablo y Silas",
+                    "la mies es mucha (heme aquí, envíame a mí)",
+                    "Siempre Feliz (Gracias mi Señor mil gracias)",
+                    "No hay otro Dios como tú",
+                    "La sunamita",
+                    "Aquí estás",
+                    "Acude Señor",
+                    "Junto a mí",
+                    "Que dulce es tu presencia oh Señor porque grande eres (Digno de Gloria)",
+                    "Es más fácil contar las estrellas",
+                    "Para mí es el Rey del universo",
+                    "Milagroso",
+                    "Amigo",
+                    "Como él (por momentos pensé que todo terminó)",
+                    "A veces son tan duras",
+                    "Toma por favor mi mano Señor",
+                    "El poder del cristiano",
+                    "Haz de mí una ofrenda de adoración a tí",
+                    "Mi Cristo, mi Rey",
+                    "Padre del cielo te adoramos",
+                    "Te alabo hoy",
+                    "Vine a adorar a Dios",
+                    "Gracias Cristo bendito"
                 ],
-                "si menor": [
-                    "Te exaltaré mi Dios",
-                    "Te amo oh Jehová, fortaleza mía",
-                    "Aunque otros canten para otros dioses",
-                    "Grande es el Señor",
-                    "Cántico Nuevo",
-                    "Este avivamiento quien lo apagará",
-                    "Grandes y maravillosas son tus obras",
-                    "Vamos escalando peldaños",
-                    "Venid todos",
-                    "Majestuso victorioso",
-                    "Cristo es la peña de Horeb",
-                    "La presencia de Dios está aquí"
+                "sol mayor": [
+                    "Yo quiero más de ti",
+                    "Digno de Gloria",
+                    "Si tu diestra me ha traído hasta aquí",
+                    "La bondad de Dios",
+                    "Apasionados",
+                    "Más de ti",
+                    "Cuan grande es Él",
+                    "Exaltado sea Dios",
+                    "Vine a adorar (El vino a mi vida un día muy especial",
+                    "Dios Imparable",
+                    "Que se abra el cielo",
+                    "Aquí estoy",
+                    "Cerca de ti",
+                    "Dulce refugio",
+                    "El alfarero",
+                    "Sumérgeme",
+                    "Ofrenda especial",
+                    "Si te tengo a ti",
+                    "Creo en ti",
+                    "Alaba a Dios",
+                    "Hay una fuente en mí"
+                ],
+                "fa mayor": [
+                    "Tuya es mi alabanza",
+                    "A el alto y sublime",
+                    "A dónde iré",
+                    "Aprendí a vivir a soñar",
+                    "Entra en la presencia del Señor",
+                    "Hoy nos hemos reunido",
+                    "Unidos en Adoración (hoy nos hemos reunido)",
+                    "Una Ofrenda especial",
+                    "Cuando cantan las aves del campo (Canto a veces triste pero canto)",
+                    "Padre Santo (Te costó la vida darme la vida)",
+                    "Santidad hay en el Nombre de mi Señor",
+                    "Cristo yo te amo",
+                    "Amor que me rescató",
+                    "Cúbreme (vengo a ti Señor, cámbiame renuévame l)",
+                    "Al estar en la presencia de tu divinidad",
+                    "Hay una unción aquí",
+                    "Jesús mi fiel amigo",
+                    "No hay problema más grande",
+                    "Quiero levantar mis manos"
+                ],
+                "mi mayor": [
+                    "Mi deseo es honrarte a tí",
+                    "Puedo sentir que estás aquí (Hoy yo te veo por la fe)",
+                    "Absoluto",
+                    "El himno de Victoria (él es el hombre que tuvo poder)",
+                    "Paz en la tormenta",
+                    "Quiero escuchar tu dulce voz",
+                    "Un adorador",
+                    "Eres",
+                    "Como el ciervo",
+                    "Gracias Señor por el día tan lindo de hoy",
+                    "Perfume a tus pies"
+                ],
+                "re mayor": [
+                    "Esperar en ti",
+                    "Que sería de mí",
+                    "Yo sé que estás aquí, siento tu caminar",
+                    "Si tu presencia conmigo no va",
+                    "Mi anhelo es buscar de día y noche (en tu presencia hay plenitud de gozo)",
+                    "El Espíritu de Dios está en este lugar",
+                    "Ven, Espíritu Ven",
+                    "Algo está cayendo aquí",
+                    "Hacemos hoy",
+                    "Vasija quebrantada (Alfarero estás aquí)",
+                    "Por un momento en tu presencia",
+                    "Al que está sentado",
+                    "Vine a adorarte",
+                    "Gracia sublime es",
+                    "De mi pecado me rescataste",
+                    "Dios está aquí",
+                    "Mi pensamiento",
+                    "Con mis manos levantadas"
+                ],
+                "do mayor": [
+                    "Te pido la paz",
+                    "En tus manos Señor",
+                    "Enciende una luz",
+                    "Hemos venido a este lugar justos su nombre adorad",
+                    "Alguien necesita aquí de ti Jesús",
+                    "De Gloria en Gloria",
+                    "Hay momentos tan especiales junto a ti Señor",
+                    "Como gota de agua",
+                    "Más que nunca Señor",
+                    "Que lindo es mi Cristo",
+                    "Fue clavado en la cruz por mí",
+                    "Yo quiero más y más de Cristo",
+                    "Alguien Necesita aquí de ti, Jesús",
+                    "Yo sé que Cristo siempre me ayudará",
+                    "Venimos ante ti Señor",
+                    "Hay momentos en que palabras no alcanzan",
+                    "Heme aquí",
+                    "La Gloria es para ti",
+                    "Levanto mis manos",
+                    "Porque tú eres bueno",
+                    "Puedo confiar en el Señor",
+                    "Señor yo quiero ser como tú",
+                    "Soberano Dios",
+                    "Él es mi paz",
+                    "Tal como soy",
+                    "Aunque mis ojos no te puedan ver",
+                    "Tu fidelidad",
+                    "Unidos, unidos",
+                    "Como Zaqueo",
+                    "Al que debo yo buscar",
+                    "Dicen que no existes",
+                    "Santo santo santo mi corazón te alabo"
                 ],
                 "do menor": [
-                    "Grandes y maravillosas son tus obras",
-                    "La sola presencia de Cristo Jesús, al diablo lo quema",
-                    "La presencia de Dios está aquí yo la siento en mí",
-                    "Cuando los profetas clamaron a Baal",
-                    "Te espero Señor, te espero",
-                    "Santo, santo, santo",
-                    "Eres Señor, vencedor el invensible (por eso yo te canto)",
-                    "Aquí se siente la presencia de Dios",
-                    "Santo, santo tú eres",
-                    "Cántico nuevo",
-                    "Yo celebraré y cantaré a él",
-                    "Cuando el pueblo alaba a Dios",
-                    "Somos más que vencedores",
-                    "Hay victoria",
-                    "Gózate delante del Señor",
-                    "En el altar de Dios estarás tu velando",
-                    "Este avivamiento quien lo apagará"
+                    "Unos brazos humildes",
+                    "Cristo es la peña de Horeb",
+                    "Venid a mí dice el Señor",
+                    "Llévame a tus atrios",
+                    "Seguirte solo a ti Señor"
                 ],
                 "re menor": [
-                    "Cuando el pueblo del Señor alaba a Dios",
-                    "Un paso más, un paso más de fe",
-                    "Pandero y Danza",
-                    "Te alabaré, te alabaré con todo mi corazón",
-                    "Aquí está el poderoso (Adoremos al Rey)",
-                    "Vamos a romper las cadenas",
-                    "Grande y fuerte",
-                    "Cuando el Señor hiciere volver la cautividad",
-                    "Fuego purificador",
-                    "La fortaleza de mi vida",
-                    "El Señor está en este lugar",
-                    "El león de judá",
-                    "En el altar de Dios el fuego está encendido",
-                    "Aquí se canta",
-                    "Un paso más de fe",
-                    "Cuando el pueblo alaba a Dios suceden cosas",
-                    "Mi Dios",
-                    "Libre soy",
-                    "Delante de tu presencia",
-                    "Grande es el Señor el Rey del universo",
-                    "Hay una llama que arde en mí"
-                ],
-                "fa menor": [
-                    "Aclamad a Dios con alegría toda la tierra"
+                    "Todo es de mi Cristo",
+                    "Santo es el que vive",
+                    "No sé por qué Señor tú me tocaste",
+                    "Gracias (me has tomado en tus brazos)",
+                    "El borde de su manto"
                 ],
                 "sol menor": [
-                    "Todo lo que respire",
-                    "Santo, Santo tú eres",
-                    "Jesucristo es tan grande no hay otro como Él",
-                    "Elias oraba",
-                    "El poderoso de Israel",
-                    "Conmigo está el más grande",
-                    "En los montes, en los valles",
-                    "Derrama de tu fuego"
+                    "Con Cristo me basta",
+                    "Ven Espíritu Santo (Estoy aquí desesperado por ti)",
+                    "Yo navegaré",
+                    "Impactante",
+                    "Creo en ti (Quiero levantar a ti mis manos)",
+                    "Amor inmensurable"
                 ],
                 "la menor": [
-                    "Dios donde quiera esta",
-                    "Esta alabanza es para alabar a Dios",
-                    "Aclamad a Dios con alegría",
-                    "Todo lo que respire alaba a Jehová",
-                    "Hay muchas formas de alabar tu nombre",
-                    "Dios subió a su trono",
-                    "Me gozaré en tu presencia",
-                    "Jehová con todas mis fuerzas gritaré",
-                    "Todo lo que respire alabe a Jehová",
-                    "Si tuvieras fe como un grano de mostaza",
-                    "Oh moradora de Sion",
-                    "Hay muchas formas de alabar",
-                    "Salmo 67"
+                    "Merecedor de alabanzas",
+                    "Agradecimiento (Al meditar Dios mío)"
                 ]
             };
 
@@ -786,7 +758,7 @@
             // MENSAJE DE BIENVENIDA (SOLO UNA VEZ COMO MODAL)
             // ============================================
             function showWelcomeMessage() {
-                const storageKey = 'welcomeSeen_aunavoz_2';
+                const storageKey = 'welcomeSeen_aunavoz_3';
                 if (localStorage.getItem(storageKey) === 'true') return;
                 if (document.getElementById('welcomeOverlay')) return;
 
@@ -979,7 +951,7 @@
                     lines.push(`${index + 1}. ${isMatch ? '⭐ ' : '🎵 '}${song}`);
                 });
 
-                lines.push('', '_Compartido desde A UNA VOZ_APP');
+                lines.push('', '_Compartido desde A UNA VOZ_');
                 return `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
             }
 
@@ -1045,4 +1017,5 @@
     </script>
 </body>
 </html>
+
 
